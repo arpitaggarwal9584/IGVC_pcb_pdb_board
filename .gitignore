@@ -1,0 +1,9 @@
+# KiCad local and backup files
+*.kicad_prl
+*-backups/
+.history/
+fp-info-cache
+_autosave-*
+*.lck
+# macOS
+.DS_Store

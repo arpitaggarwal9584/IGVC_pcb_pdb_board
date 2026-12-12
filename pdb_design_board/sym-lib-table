@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "AGV_proj1_lib") (type "KiCad") (uri "${KIPRJMOD}/../AGV_proj1_lib.kicad_sym") (options "") (descr "Custom symbols: Pololu #5383, Pololu D42V110F12, WCS1700"))
+)
