@@ -38,14 +38,14 @@ The logic electronics are split across three boards. Board 1 handles power. Boar
 | Path | Contents |
 | --- | --- |
 | `pdb_design_board/pdb_design_board.kicad_sch` | Schematic |
-| `pdb_design_board/pdb_design_board.kicad_pcb` | PCB, with outline, rules, net classes and the parts placed so far |
+| `pdb_design_board/pdb_design_board.kicad_pcb` | PCB, with outline, rules, net classes and all parts placed |
 | `pdb_design_board/pdb_design_board.kicad_pro` | KiCad project file, including net classes |
 | `pdb_design_board/AGV_Footprints.pretty/` | Custom footprints for the Pololu #5383, the Pololu D42V110F12 and the WCS1700 |
 | `pdb_design_board/fp-lib-table` | Registers `AGV_Footprints` as a project footprint library |
 | `pdb_design_board/sym-lib-table` | Registers `AGV_proj1_lib` as a project symbol library |
 | `AGV_proj1_lib.kicad_sym` | Custom symbols for the Pololu #5383, the Pololu D42V110F12 and the WCS1700 |
 | `docs/schematic.pdf` | Schematic plot |
-| `docs/placement_log.md` | Coordinates of the parts from placement rounds 1 and 2 |
+| `docs/placement_log.md` | Coordinates of every placed part, round by round |
 | `docs/figures/` | Figures used in this README |
 
 The project was made in KiCad 10. Open `pdb_design_board/pdb_design_board.kicad_pro`. Both custom libraries are registered in the project's own library tables, so they load with the project.
@@ -263,7 +263,7 @@ The board's position in the vehicle is not fixed yet, so the layout follows a de
 | 3. 5 V regulator | U3, C3, D5, L1, C4 | Placed |
 | 4. Crowbar, sensing and indicators | D4, D6, D7, R1 to R14, C2, C5 to C9, U5 to U7, D2, D3, D8 | Placed |
 
-Coordinates for rounds 1 and 2 are in [`docs/placement_log.md`](docs/placement_log.md).
+Exact coordinates are in [`docs/placement_log.md`](docs/placement_log.md).
 
 ## Components
 
@@ -300,7 +300,7 @@ Coordinates for rounds 1 and 2 are in [`docs/placement_log.md`](docs/placement_l
 
 ## Next steps
 
-1. Route the board: ground pour on B.Cu, copper keep-out around the mounting holes, several large vias wherever a power path changes layer.
+1. Route the board. The ground pour on B.Cu and the keep-outs around the mounting holes are already defined. Use several large vias wherever a power path changes layer.
 2. Run DRC, then generate Gerbers and drill files.
 
 ## Open items
