@@ -44,6 +44,8 @@ Screw terminals (MKDS 3) have their wire openings on the side away from the pin-
 
 Checked: all on F.Cu, no courtyard overlaps, closest gaps 0.2 to 0.5 mm.
 
-## Still to place
+## Rounds 3 and 4 (placed December 2026)
 
 Round 3: U3, C3, L1, D5, C4. Round 4: crowbar (D6, D7, R6, R7), sensing (R2, R3, C2, R5), D4, C5, C6, LEDs and thresholds (D2, D3, D8, U5 to U7, R1, R4, R8 to R14, C7 to C9).
+
+All of these parts are placed. Their coordinates are not listed here yet.

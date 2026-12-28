@@ -3,13 +3,17 @@
 Logic power distribution board for the AGV team's IGVC 2027 vehicle, IIT Kharagpur.
 Designed by Arpit Aggarwal.
 
+![The board in 3D, seen from above](docs/figures/board_3d_top.png)
+
+*All parts in place, in the 3D view of KiCad. The modules U1, U2 and U4 and the connectors J3 and J6 have no 3D model, so only their pads and outlines are shown.*
+
 ## Status at a glance
 
 | Stage | Status |
 | --- | --- |
 | Schematic | Complete, revision 0.2. ERC clean (0 errors, 0 warnings) |
 | Footprints | Complete. Every part has a footprint, including custom footprints for U1, U2 and U4 |
-| PCB layout | Board outline, stackup, design rules and net classes set. Input path, 12 V module and all edge connectors placed (placement rounds 1 and 2). Rounds 3 and 4, routing and DRC remain |
+| PCB layout | Board outline, stackup, design rules and net classes set. All parts placed. Routing and DRC remain |
 | Gerbers and fabrication | Not started |
 | Build and test | Not started |
 
@@ -41,7 +45,7 @@ The logic electronics are split across three boards. Board 1 handles power. Boar
 | `pdb_design_board/sym-lib-table` | Registers `AGV_proj1_lib` as a project symbol library |
 | `AGV_proj1_lib.kicad_sym` | Custom symbols for the Pololu #5383, the Pololu D42V110F12 and the WCS1700 |
 | `docs/schematic.pdf` | Schematic plot |
-| `docs/placement_log.md` | Coordinates of every placed part, round by round |
+| `docs/placement_log.md` | Coordinates of the parts from placement rounds 1 and 2 |
 | `docs/figures/` | Figures used in this README |
 
 The project was made in KiCad 10. Open `pdb_design_board/pdb_design_board.kicad_pro`. Both custom libraries are registered in the project's own library tables, so they load with the project.
@@ -188,7 +192,7 @@ The 12 V regulator is joined to the board by 14 AWG solid-wire links through its
 
 ### Board outline and stackup
 
-The board is 100 × 100 mm, drawn in KiCad from (50, 50) to (150, 150). Four M3 mounting holes sit 4 mm in from each corner. No part comes within 3.45 mm of a hole's centre. The outline can shrink once every part is placed.
+The board is 100 × 100 mm, drawn in KiCad from (50, 50) to (150, 150). Four M3 mounting holes sit 4 mm in from each corner. No part comes within 3.45 mm of a hole's centre.
 
 | Layer | Material | Thickness |
 | --- | --- | --- |
@@ -244,18 +248,22 @@ A 60 mm run of 5 mm track has about 2.9 mΩ of resistance, so at 10 A it drops a
 
 The board's position in the vehicle is not fixed yet, so the layout follows a default edge plan. The battery enters on the left edge. The 12 V outputs leave from the top edge, each fuse terminal beside its output connector. The Board 2 link, the 5 V fuse and the 5 V feeds leave from the right edge. The rail LEDs go along the bottom edge. Every terminal's wire opening faces outward. J2 and U4 sit inline on the main power path, so the WCS1700 loop wire never leaves the board area (Arpit Aggarwal).
 
-![Placement](docs/figures/placement.png)
+![Layout in the KiCad board editor](docs/figures/board_layout.png)
 
-*Placement drawn from the board file. Solid boxes are placed; dashed boxes and dotted zones are planned.*
+*The layout in the KiCad board editor. The thin lines show connections that still need tracks.*
+
+![The board in 3D, seen from the side](docs/figures/board_3d.png)
+
+*The 3D view from the edge with the Board 2 link and the 5 V feeds.*
 
 | Round | Parts | Status |
 | --- | --- | --- |
 | 1. Input path and 12 V module | J1, U1, D1, J2, U4, C1, U2 | Placed |
 | 2. Fuse terminals and connectors | F1 to F5, J3 to J9 | Placed |
-| 3. 5 V regulator | U3, C3, D5, L1, C4 | Positions planned |
-| 4. Crowbar, sensing and indicators | D4, D6, D7, R1 to R14, C2, C5 to C9, U5 to U7, D2, D3, D8 | To place |
+| 3. 5 V regulator | U3, C3, D5, L1, C4 | Placed |
+| 4. Crowbar, sensing and indicators | D4, D6, D7, R1 to R14, C2, C5 to C9, U5 to U7, D2, D3, D8 | Placed |
 
-Exact coordinates are in [`docs/placement_log.md`](docs/placement_log.md).
+Coordinates for rounds 1 and 2 are in [`docs/placement_log.md`](docs/placement_log.md).
 
 ## Components
 
@@ -292,10 +300,8 @@ Exact coordinates are in [`docs/placement_log.md`](docs/placement_log.md).
 
 ## Next steps
 
-1. Place round 3 (5 V regulator) and round 4 (crowbar, sensing, indicators).
-2. Rename the mounting holes H1 to H4 and add silkscreen labels for every fuse terminal and connector.
-3. Route the board: ground pour on B.Cu, copper keep-out around the mounting holes, several large vias wherever a power path changes layer.
-4. Run DRC, then generate Gerbers and drill files.
+1. Route the board: ground pour on B.Cu, copper keep-out around the mounting holes, several large vias wherever a power path changes layer.
+2. Run DRC, then generate Gerbers and drill files.
 
 ## Open items
 
